@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>README.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="algoritmos-de-clasificaci%C3%B3n-en-machine-learning-supervisado">Algoritmos de Clasificación en Machine Learning Supervisado</h1>
+<p><strong>Autor:</strong> Bunty Nanwani<br>
+<strong>Tarea:</strong> Investigación y Desarrollo de Algoritmos de Clasificación</p>
+<hr>
+<h2 id="1-%C2%BFqu%C3%A9-es-la-clasificaci%C3%B3n-en-machine-learning-y-cu%C3%A1l-es-su-prop%C3%B3sito">1. ¿Qué es la clasificación en Machine Learning y cuál es su propósito?</h2>
+<p>La <strong>clasificación</strong> en Machine Learning es una tarea supervisada que consiste en predecir una <strong>etiqueta o categoría</strong> a partir de datos de entrada.<br>
+El propósito principal es construir un modelo capaz de aprender de datos históricos para <strong>clasificar nuevos datos en la categoría correcta</strong>.</p>
+<p>🔹 <strong>Ejemplos prácticos reales:</strong></p>
+<ul>
+<li>Detección de correos <strong>spam vs. no spam</strong>.<br>
+Los algoritmos de clasificación se entrenan con ejemplos de correos etiquetados y luego clasifican nuevos correos automáticamente.</li>
+<li>Sistema de Detección de Fraude en Tarjetas de Crédito <strong>legítimas o fraudulentas</strong>
+Las empresas financieras como Visa, Mastercard y bancos utilizan modelos de clasificación para analizar transacciones en tiempo real y determinar si son legítimas o fraudulentas.</li>
+</ul>
+<p><strong>Características analizadas:</strong></p>
+<ul>
+<li>Monto de la transacción</li>
+<li>Ubicación geográfica</li>
+<li>Hora del día</li>
+<li>Tipo de comercio</li>
+<li>Historial de compras del usuario</li>
+<li>Tiempo desde la última transacción</li>
+</ul>
+<p><strong>Clases:</strong> Transacción legítima (0) o Fraudulenta (1)</p>
+<p>Este sistema procesa millones de transacciones diarias y debe decidir en milisegundos si aprobar o bloquear una compra.</p>
+<hr>
+<h2 id="2-diferencia-entre-clasificaci%C3%B3n-binaria-y-multiclase">2. Diferencia entre clasificación binaria y multiclase</h2>
+<h3 id="clasificaci%C3%B3n-binaria">Clasificación Binaria</h3>
+<p>Solo existen <strong>dos clases posibles</strong> (0 o 1, Sí o No, Verdadero o Falso).</p>
+<p><strong>Ejemplos actuales:</strong></p>
+<ul>
+<li><strong>Diagnóstico médico</strong>: ¿El paciente tiene diabetes? (Sí/No)</li>
+<li><strong>Email spam</strong>: ¿Es spam o no spam?</li>
+<li><strong>Aprobación de crédito</strong>: ¿Se aprueba o rechaza el préstamo?</li>
+<li><strong>Detección de tumores</strong>: ¿Es benigno o maligno?</li>
+</ul>
+<p><strong>Cuándo usar:</strong> Cuando la decisión es dicotómica y solo hay dos resultados posibles.</p>
+<h3 id="clasificaci%C3%B3n-multiclase">Clasificación Multiclase</h3>
+<p>Existen <strong>tres o más clases</strong> posibles, mutuamente excluyentes.</p>
+<p><strong>Ejemplos actuales:</strong></p>
+<ul>
+<li><strong>Reconocimiento de dígitos escritos a mano</strong>: Clasificar números del 0 al 9 (10 clases)</li>
+<li><strong>Clasificación de noticias</strong>: Deportes, Política, Economía, Tecnología, Entretenimiento</li>
+<li><strong>Diagnóstico de enfermedades cardíacas</strong>: Normal, Arritmia, Infarto, Insuficiencia cardíaca</li>
+<li><strong>Reconocimiento de emociones en texto</strong>: Feliz, Triste, Enojado, Neutral, Sorprendido</li>
+<li><strong>Clasificación de imágenes de productos</strong>: Ropa, Electrónica, Libros, Alimentos, etc.</li>
+</ul>
+<p><strong>Cuándo usar:</strong> Cuando hay múltiples categorías excluyentes entre sí.</p>
+<hr>
+<h2 id="3-principales-algoritmos-de-clasificaci%C3%B3n-supervisada">3. Principales algoritmos de clasificación supervisada</h2>
+<h3 id="%F0%9F%94%B9-regresi%C3%B3n-log%C3%ADstica">🔹 Regresión Logística</h3>
+<p><strong>Descripción:</strong> A pesar de su nombre, es un algoritmo de clasificación que utiliza la función sigmoide para calcular la probabilidad de que una observación pertenezca a una clase. Es simple, rápido e interpretable.
+<strong>Cómo funciona:</strong>
+Calcula una combinación lineal de las características y la transforma con la función sigmoide para obtener probabilidades entre 0 y 1.
+Funciona muy bien en <strong>problemas binarios</strong>.</p>
+<p><strong>Caso de uso actual:</strong></p>
+<ul>
+<li><strong>Marketing digital</strong>: Predecir si un usuario hará clic en un anuncio (CTR - Click Through Rate)</li>
+<li><strong>Medicina</strong>: Predecir riesgo de enfermedad cardiovascular basado en factores como edad, presión arterial, colesterol</li>
+<li><strong>LinkedIn</strong>: Predecir si un usuario aceptará una solicitud de conexión</li>
+</ul>
+<p><strong>Ventajas:</strong> Rápido, interpretable, funciona bien con relaciones lineales
+<strong>Desventajas:</strong> Limitado a relaciones lineales, no captura interacciones complejas</p>
+<hr>
+<h3 id="%F0%9F%94%B9-%C3%A1rboles-de-decisi%C3%B3n">🔹 Árboles de Decisión</h3>
+<p><strong>Descripción:</strong> Modelo que toma decisiones siguiendo una estructura de árbol, donde cada nodo interno representa una pregunta sobre una característica, y cada hoja representa una clase.(Construyen reglas de decisión en forma de árbol.)</p>
+<p><strong>Son fáciles de interpretar.</strong></p>
+<p><strong>Cómo funciona:</strong> Divide recursivamente los datos basándose en las características que mejor separan las clases, usando métricas como Gini Impurity o Entropía.</p>
+<p><strong>Caso de uso actual:</strong></p>
+<ul>
+<li><strong>Sistemas de recomendación de Netflix/Spotify</strong>: Decidir qué contenido mostrar</li>
+<li><strong>Recursos Humanos</strong>: Evaluar candidatos para contratación basándose en experiencia, educación, habilidades</li>
+<li><strong>Seguros</strong>: Decidir prima de seguro según perfil del cliente (edad, historial de accidentes, tipo de vehículo)
+<strong>Banca</strong> Clasificación de clientes para otorgar un crédito.</li>
+</ul>
+<p><strong>Ventajas:</strong> Son fáciles de interpretar y visualizar, no requiere normalización de datos
+<strong>Desventajas:</strong> Propenso a overfitting, inestable ante pequeños cambios en datos</p>
+<hr>
+<h3 id="%F0%9F%94%B9-random-forest">🔹 Random Forest</h3>
+<p><strong>Descripción:</strong> Conjunto (ensemble) de múltiples árboles de decisión que votan para dar una predicción final. Cada árbol se entrena con una muestra aleatoria de datos y características.</p>
+<p><strong>Cómo funciona:</strong> Crea muchos árboles de decisión con subconjuntos aleatorios de datos, y la clase final es la más votada por todos los árboles.</p>
+<ul>
+<li>Conjunto de muchos árboles de decisión.</li>
+<li>Reduce sobreajuste y mejora precisión.</li>
+</ul>
+<p><strong>Caso de uso actual:</strong></p>
+<ul>
+<li><strong>Detección de fraude bancario</strong>: Citibank, Bank of America usan RF para analizar patrones de transacciones sospechosas</li>
+<li><strong>Diagnóstico médico</strong>: Predecir enfermedades cardíacas combinando múltiples indicadores clínicos</li>
+<li><strong>E-commerce (Amazon)</strong>: Predecir si un cliente devolverá un producto</li>
+<li><strong>Agricultura de precisión</strong>: Clasificar salud de cultivos mediante imágenes de drones</li>
+</ul>
+<p><strong>Ventajas:</strong> Muy preciso, robusto contra overfitting, maneja bien datos no lineales
+<strong>Desventajas:</strong> Menos interpretable, más lento que modelos simples, requiere más memoria</p>
+<hr>
+<h3 id="%F0%9F%94%B9-support-vector-machine-svm">🔹 Support Vector Machine (SVM)</h3>
+<p><strong>Descripción:</strong> Encuentra el hiperplano óptimo que mejor separa las clases en un espacio de alta dimensión, maximizando el margen entre las clases.</p>
+<p><strong>Cómo funciona:</strong> Busca el límite de decisión que maximiza la distancia a los puntos más cercanos de cada clase (vectores de soporte). Puede usar kernels para separar datos no lineales.</p>
+<p><strong>Caso de uso actual:</strong></p>
+<ul>
+<li><strong>Reconocimiento facial</strong>: Face ID de Apple, sistemas de seguridad aeroportuaria</li>
+<li><strong>Clasificación de textos</strong>: Análisis de sentimientos en redes sociales (Twitter/X, Instagram)</li>
+<li><strong>Bioinformática</strong>: Clasificación de proteínas y genes</li>
+<li><strong>Detección de objetos en imágenes</strong>:
+<strong>En medicina</strong> - Identificar tumores en radiografías o resonancias
+Clasificación de imágenes de (ej: gatos y perros.)</li>
+</ul>
+<p><strong>Ventajas:</strong> Efectivo en espacios de alta dimensión, robusto con margen claro de separación
+<strong>Desventajas:</strong> Lento con datasets grandes, requiere selección cuidadosa del kernel, difícil de interpretar</p>
+<hr>
+<h3 id="%F0%9F%94%B9-k-nearest-neighbors-knn">🔹 K-Nearest Neighbors (KNN)</h3>
+<p><strong>Descripción:</strong> Algoritmo &quot;lazy&quot; que clasifica una observación según las clases de sus K vecinos más cercanos. No aprende un modelo explícito, solo memoriza los datos de entrenamiento.</p>
+<p><strong>Cómo funciona:</strong> Calcula la distancia (euclidiana, Manhattan, etc.) entre el nuevo punto y todos los puntos de entrenamiento, selecciona los K más cercanos, y asigna la clase mayoritaria.</p>
+<p><strong>Caso de uso actual:</strong></p>
+<ul>
+<li><strong>Sistemas de recomendación</strong>: &quot;Clientes que compraron esto también compraron...&quot; (Amazon, Mercado Libre)</li>
+<li><strong>Diagnóstico médico</strong>: Clasificar pacientes basándose en similitud con casos históricos</li>
+<li><strong>Reconocimiento de escritura a mano</strong>: Apps de digitalización de notas (Notability, GoodNotes)</li>
+<li><strong>Detección de anomalías en IoT</strong>: Identificar comportamiento anormal en sensores industriales</li>
+</ul>
+<p><strong>Ventajas:</strong> Simple de implementar, no requiere entrenamiento, efectivo con datos pequeños
+<strong>Desventajas:</strong> Muy lento en predicción con datasets grandes, sensible a escala y dimensionalidad</p>
+<hr>
+<h3 id="%F0%9F%94%B9-naive-bayes">🔹 Naive Bayes</h3>
+<p><strong>Descripción:</strong> Algoritmo probabilístico basado en el Teorema de Bayes que asume independencia condicional entre las características (de ahí &quot;naive&quot; o ingenuo).</p>
+<p><strong>Cómo funciona:</strong> Calcula la probabilidad de cada clase dado el conjunto de características, usando el teorema de Bayes y asumiendo independencia entre features.</p>
+<p>Muy usado en <strong>procesamiento de texto</strong>.</p>
+<p><strong>Caso de uso actual:</strong></p>
+<ul>
+<li><strong>Filtrado de spam en Gmail</strong>: Uno de los usos más exitosos y conocidos</li>
+<li><strong>Análisis de sentimientos</strong>: Twitter/X, análisis de reseñas en Amazon, TripAdvisor</li>
+<li><strong>Clasificación de documentos</strong>: Google News, organización automática de noticias</li>
+<li><strong>Diagnóstico médico</strong>: Sistemas expertos médicos para diagnóstico preliminar</li>
+<li><strong>Detección de idioma</strong>: Google Translate identifica el idioma automáticamente</li>
+</ul>
+<p><strong>Ventajas:</strong> Muy rápido, funciona bien con datos de alta dimensión, requiere poco entrenamiento
+<strong>Desventajas:</strong> La suposición de independencia raramente se cumple en la realidad</p>
+<hr>
+<h2 id="4-m%C3%A9tricas-de-evaluaci%C3%B3n-en-clasificaci%C3%B3n">4. Métricas de evaluación en clasificación</h2>
+<h3 id="accuracy-exactitud">Accuracy (Exactitud)</h3>
+<p><strong>Definición:</strong> Proporción de predicciones correctas sobre el total de predicciones.</p>
+<p><strong>Fórmula:</strong></p>
+<pre class="hljs"><code><div>Accuracy = (TP + TN) / (TP + TN + FP + FN)
+</div></code></pre>
+<p><strong>Cuándo usar:</strong> Cuando las clases están balanceadas.</p>
+<p><strong>Ejemplo práctico:</strong> En un sistema de reconocimiento de dígitos (0-9) con 1000 imágenes igualmente distribuidas, si clasifica correctamente 950, la accuracy es 95%.</p>
+<p><strong>Limitación:</strong> Engañosa con datos desbalanceados. Ej: Si 95% de transacciones son legítimas, un modelo que siempre predice &quot;legítimo&quot; tendrá 95% accuracy pero no detectará ningún fraude.</p>
+<h3 id="precision-precisi%C3%B3n">Precision (Precisión)</h3>
+<p><strong>Definición:</strong> De todas las predicciones positivas, ¿cuántas fueron correctas? Mide la calidad de las predicciones positivas.</p>
+<p><strong>Fórmula:</strong></p>
+<pre class="hljs"><code><div>Precision = TP / (TP + FP)
+</div></code></pre>
+<p><strong>Cuándo usar:</strong> Cuando los falsos positivos son costosos.</p>
+<p><strong>Ejemplo práctico:</strong> En un sistema de detección de fraude, alta precisión significa que cuando alerta de fraude, realmente lo es. Evita bloquear transacciones legítimas (lo cual frustra a clientes).</p>
+<p><strong>Aplicación real:</strong> YouTube usa alta precisión en su sistema de detección de contenido inapropiado para no eliminar videos legítimos por error.</p>
+<h3 id="recall-sensibilidad-o-exhaustividad">Recall (Sensibilidad o Exhaustividad)</h3>
+<p><strong>Definición:</strong> De todos los casos positivos reales, ¿cuántos detectamos? Mide la capacidad de encontrar todos los positivos.</p>
+<p><strong>Fórmula:</strong></p>
+<pre class="hljs"><code><div>Recall = TP / (TP + FN)
+</div></code></pre>
+<p><strong>Cuándo usar:</strong> Cuando los falsos negativos son costosos.</p>
+<p><strong>Ejemplo práctico:</strong> En diagnóstico de cáncer, alto recall es crítico porque no detectar un caso (falso negativo) puede ser mortal. Es preferible tener algunos falsos positivos que requieran pruebas adicionales.</p>
+<p><strong>Aplicación real:</strong> Los sistemas de seguridad aeroportuaria priorizan recall alto para no dejar pasar amenazas, aunque genere falsas alarmas.</p>
+<h3 id="f1-score">F1-Score</h3>
+<p><strong>Definición:</strong> Media armónica entre Precision y Recall. Busca un balance entre ambas métricas.</p>
+<p><strong>Fórmula:</strong></p>
+<pre class="hljs"><code><div>F1-Score = 2 × (Precision × Recall) / (Precision + Recall)
+</div></code></pre>
+<p><strong>Cuándo usar:</strong> Cuando necesitas balance entre precision y recall, especialmente con clases desbalanceadas.</p>
+<p><strong>Ejemplo práctico:</strong> En sistemas de recomendación de noticias, quieres mostrar contenido relevante (precision) pero sin perder noticias importantes (recall).</p>
+<p><strong>Aplicación real:</strong> Google Search optimiza F1-Score para mostrar resultados relevantes sin omitir información importante.</p>
+<h3 id="matriz-de-confusi%C3%B3n">Matriz de Confusión</h3>
+<p><strong>Definición:</strong> Tabla que muestra las predicciones correctas e incorrectas desglosadas por clase.</p>
+<p><strong>Estructura (clasificación binaria):</strong></p>
+<pre class="hljs"><code><div>                Predicción
+              Pos      Neg
+Real  Pos     TP       FN
+      Neg     FP       TN
+</div></code></pre>
+<ul>
+<li><strong>TP (True Positive):</strong> Predijo positivo y era positivo</li>
+<li><strong>TN (True Negative):</strong> Predijo negativo y era negativo</li>
+<li><strong>FP (False Positive):</strong> Predijo positivo pero era negativo (Error Tipo I)</li>
+<li><strong>FN (False Negative):</strong> Predijo negativo pero era positivo (Error Tipo II)</li>
+</ul>
+<p><strong>Ejemplo práctico:</strong> Sistema de detección de COVID-19:</p>
+<pre class="hljs"><code><div>                Predicción
+              COVID    Sano
+Real  COVID    850      50  (FN: casos no detectados - CRÍTICO)
+      Sano     100     9000 (FP: personas sanas marcadas como enfermas)
+</div></code></pre>
+<p><strong>Ventaja:</strong> Visualiza exactamente dónde falla el modelo y qué tipo de errores comete.</p>
+<h3 id="roc-auc-receiver-operating-characteristic---area-under-curve">ROC-AUC (Receiver Operating Characteristic - Area Under Curve)</h3>
+<p><strong>Definición:</strong> Curva que grafica True Positive Rate (Recall) vs False Positive Rate en diferentes umbrales de decisión. AUC mide el área bajo esta curva.</p>
+<p><strong>Interpretación del AUC:</strong></p>
+<ul>
+<li>AUC = 1.0: Clasificador perfecto</li>
+<li>AUC = 0.9-0.99: Excelente</li>
+<li>AUC = 0.8-0.89: Muy bueno</li>
+<li>AUC = 0.7-0.79: Bueno</li>
+<li>AUC = 0.5: Random (como lanzar una moneda)</li>
+</ul>
+<p><strong>Cuándo usar:</strong> Para evaluar el rendimiento general del modelo y comparar diferentes modelos, especialmente con datos desbalanceados.</p>
+<p><strong>Ejemplo práctico:</strong> En sistemas de scoring crediticio, un modelo con AUC = 0.85 significa que hay 85% de probabilidad de que el modelo clasifique correctamente a un cliente moroso vs uno que paga a tiempo.</p>
+<p><strong>Aplicación real:</strong> Los modelos de detección de fraude de PayPal buscan AUC &gt; 0.95 para garantizar alta efectividad.</p>
+<hr>
+<h2 id="5-feature-engineering-y-feature-selection">5. Feature Engineering y Feature Selection</h2>
+<h3 id="feature-engineering">Feature Engineering</h3>
+<p><strong>Definición:</strong> Proceso de crear nuevas características (features) a partir de datos existentes para mejorar el rendimiento del modelo.</p>
+<p><strong>Técnicas comunes:</strong></p>
+<ol>
+<li>
+<p><strong>Creación de características derivadas:</strong></p>
+<ul>
+<li>Edad → Grupo etario (Joven, Adulto, Senior)</li>
+<li>Fecha → Día de la semana, mes, trimestre, es_fin_de_semana</li>
+<li>Texto → Longitud, número de palabras, presencia de palabras clave</li>
+</ul>
+</li>
+<li>
+<p><strong>Transformaciones matemáticas:</strong></p>
+<ul>
+<li>Log, raíz cuadrada, potencias</li>
+<li>Razones: Ingreso/Deuda, Precio/m²</li>
+</ul>
+</li>
+<li>
+<p><strong>Codificación de variables categóricas:</strong></p>
+<ul>
+<li>One-Hot Encoding</li>
+<li>Label Encoding</li>
+<li>Target Encoding</li>
+</ul>
+</li>
+<li>
+<p><strong>Agregaciones:</strong></p>
+<ul>
+<li>Suma, promedio, mínimo, máximo por grupos</li>
+<li>Conteos, frecuencias</li>
+</ul>
+</li>
+</ol>
+<p><strong>Ejemplo práctico en e-commerce (Amazon):</strong></p>
+<p>Datos originales:</p>
+<ul>
+<li>fecha_compra</li>
+<li>monto_compra</li>
+<li>producto_id</li>
+</ul>
+<p>Features creadas:</p>
+<ul>
+<li>días_desde_última_compra</li>
+<li>total_gastado_últimos_30_días</li>
+<li>promedio_monto_compra</li>
+<li>número_compras_categoría</li>
+<li>es_compra_fin_de_semana</li>
+<li>hora_compra (mañana/tarde/noche)</li>
+</ul>
+<p>Estas nuevas features ayudan a predecir si el cliente abandonará el carrito o completará la compra.</p>
+<h3 id="feature-selection">Feature Selection</h3>
+<p><strong>Definición:</strong> Proceso de seleccionar las características más relevantes y eliminar las redundantes o irrelevantes para mejorar el modelo.</p>
+<p><strong>¿Por qué es importante?</strong></p>
+<ul>
+<li>Reduce overfitting</li>
+<li>Disminuye tiempo de entrenamiento</li>
+<li>Mejora interpretabilidad</li>
+<li>Reduce dimensionalidad</li>
+</ul>
+<p><strong>Métodos principales:</strong></p>
+<ol>
+<li>
+<p><strong>Filter Methods (Métodos de Filtro):</strong></p>
+<ul>
+<li>Correlación de Pearson</li>
+<li>Chi-cuadrado para variables categóricas</li>
+<li>ANOVA para variables numéricas</li>
+<li>Mutual Information</li>
+</ul>
+</li>
+<li>
+<p><strong>Wrapper Methods (Métodos de Envoltura):</strong></p>
+<ul>
+<li>Forward Selection: Añade features una a una</li>
+<li>Backward Elimination: Elimina features una a una</li>
+<li>Recursive Feature Elimination (RFE)</li>
+</ul>
+</li>
+<li>
+<p><strong>Embedded Methods (Métodos Embebidos):</strong></p>
+<ul>
+<li>Lasso Regression (L1 regularization)</li>
+<li>Random Forest Feature Importance</li>
+<li>XGBoost Feature Importance</li>
+</ul>
+</li>
+</ol>
+<p><strong>Ejemplo práctico en diagnóstico médico:</strong></p>
+<p>Dataset inicial: 100 características (análisis de sangre, síntomas, historial, etc.)</p>
+<p>Proceso de selección:</p>
+<ol>
+<li>Eliminar features con &gt;50% valores faltantes</li>
+<li>Eliminar features con varianza casi nula</li>
+<li>Calcular correlación: eliminar features altamente correlacionadas (&gt;0.95)</li>
+<li>Usar Random Forest para obtener importancia de features</li>
+<li>Seleccionar top 20 features más importantes</li>
+<li>Validar que el modelo mantiene o mejora su rendimiento</li>
+</ol>
+<p>Resultado: Modelo más simple, rápido y preciso con solo 20 características en vez de 100.</p>
+<hr>
+<h2 id="6-hiperpar%C3%A1metros-y-su-optimizaci%C3%B3n">6. Hiperparámetros y su optimización</h2>
+<h3 id="%C2%BFqu%C3%A9-son-los-hiperpar%C3%A1metros">¿Qué son los Hiperparámetros?</h3>
+<p><strong>Definición:</strong> Parámetros que se configuran ANTES del entrenamiento y controlan el proceso de aprendizaje. No son aprendidos por el modelo, sino definidos por el usuario.</p>
+<p><strong>Diferencia con parámetros:</strong></p>
+<ul>
+<li><strong>Parámetros:</strong> Son aprendidos durante el entrenamiento (ej: pesos en regresión logística)</li>
+<li><strong>Hiperparámetros:</strong> Son configurados manualmente (ej: número de árboles en Random Forest)</li>
+</ul>
+<p><strong>Ejemplos por algoritmo:</strong></p>
+<p><strong>Random Forest:</strong></p>
+<ul>
+<li>n_estimators: Número de árboles</li>
+<li>max_depth: Profundidad máxima de árboles</li>
+<li>min_samples_split: Mínimo de muestras para dividir nodo</li>
+</ul>
+<p><strong>SVM:</strong></p>
+<ul>
+<li>C: Parámetro de regularización</li>
+<li>kernel: Tipo (linear, rbf, poly)</li>
+<li>gamma: Coeficiente del kernel</li>
+</ul>
+<p><strong>KNN:</strong></p>
+<ul>
+<li>n_neighbors: Número de vecinos (k)</li>
+<li>metric: Distancia (euclidean, manhattan)</li>
+</ul>
+<hr>
+<h3 id="grid-search">Grid Search</h3>
+<p><strong>Definición:</strong> Técnica de búsqueda exhaustiva que prueba todas las combinaciones posibles de hiperparámetros en una grilla definida.</p>
+<p><strong>Cómo funciona:</strong></p>
+<ol>
+<li>Defines una grilla de valores para cada hiperparámetro</li>
+<li>El algoritmo prueba TODAS las combinaciones</li>
+<li>Usa validación cruzada para evaluar cada combinación</li>
+<li>Selecciona la mejor combinación según métrica elegida</li>
+</ol>
+<p><strong>Ventajas:</strong></p>
+<ul>
+<li>Garantiza encontrar la mejor combinación en la grilla</li>
+<li>Sistemático y reproducible</li>
+</ul>
+<p><strong>Desventajas:</strong></p>
+<ul>
+<li>Muy lento con muchos hiperparámetros</li>
+<li>Computacionalmente costoso</li>
+<li>Puede tomar horas o días con datasets grandes</li>
+</ul>
+<p><strong>Cuándo usar:</strong> Cuando tienes pocos hiperparámetros o recursos computacionales abundantes.</p>
+<h3 id="random-search">Random Search</h3>
+<p><strong>Definición:</strong> Técnica que muestrea aleatoriamente combinaciones de hiperparámetros de distribuciones definidas, en lugar de probar todas las combinaciones.</p>
+<p><strong>Cómo funciona:</strong></p>
+<ol>
+<li>Defines distribuciones para cada hiperparámetro</li>
+<li>El algoritmo selecciona aleatoriamente N combinaciones</li>
+<li>Evalúa cada combinación con validación cruzada</li>
+<li>Selecciona la mejor combinación</li>
+</ol>
+<p><strong>Ventajas:</strong></p>
+<ul>
+<li>Mucho más rápido que Grid Search</li>
+<li>Explora más ampliamente el espacio de hiperparámetros</li>
+<li>Puede encontrar mejores configuraciones con menos iteraciones</li>
+</ul>
+<p><strong>Desventajas:</strong></p>
+<ul>
+<li>No garantiza encontrar el óptimo global</li>
+<li>Resultados pueden variar entre ejecuciones</li>
+</ul>
+<p><strong>Cuándo usar:</strong> Cuando tienes muchos hiperparámetros o el espacio de búsqueda es muy grande.</p>
+<h3 id="comparaci%C3%B3n-grid-search-vs-random-search">Comparación Grid Search vs Random Search</h3>
+<p><strong>Escenario práctico:</strong> Optimizar Random Forest para detección de fraude</p>
+<p><strong>Grid Search:</strong></p>
+<ul>
+<li>Prueba: 3×4×3×2 = 72 combinaciones</li>
+<li>Tiempo: 6 horas</li>
+<li>Mejor F1-Score: 0.87</li>
+</ul>
+<p><strong>Random Search:</strong></p>
+<ul>
+<li>Prueba: 50 combinaciones aleatorias</li>
+<li>Tiempo: 2 horas</li>
+<li>Mejor F1-Score: 0.86</li>
+</ul>
+<p><strong>Conclusión:</strong> Random Search logró un resultado casi igual en un tercio del tiempo.</p>
+<hr>
+<h2 id="resumen-%C2%BFqu%C3%A9-algoritmo-usar-seg%C3%BAn-el-caso">Resumen: ¿Qué Algoritmo Usar Según el Caso?</h2>
+<table>
+<thead>
+<tr>
+<th>Escenario</th>
+<th>Algoritmo Recomendado</th>
+<th>Razón</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Datos pequeños y linealmente separables</td>
+<td>Regresión Logística</td>
+<td>Simple, rápido, interpretable</td>
+</tr>
+<tr>
+<td>Necesitas interpretabilidad</td>
+<td>Árbol de Decisión</td>
+<td>Fácil de visualizar y explicar</td>
+</tr>
+<tr>
+<td>Máxima precisión, datos tabulares</td>
+<td>Random Forest / XGBoost</td>
+<td>Mejor rendimiento general</td>
+</tr>
+<tr>
+<td>Alta dimensión, separación compleja</td>
+<td>SVM</td>
+<td>Efectivo en espacios complejos</td>
+</tr>
+<tr>
+<td>Sistema de recomendación</td>
+<td>KNN</td>
+<td>Funciona bien con similitud</td>
+</tr>
+<tr>
+<td>Clasificación de texto</td>
+<td>Naive Bayes</td>
+<td>Rápido y efectivo con texto</td>
+</tr>
+<tr>
+<td>Datos desbalanceados</td>
+<td>Random Forest + SMOTE</td>
+<td>Robusto ante desbalance</td>
+</tr>
+<tr>
+<td>Tiempo real, baja latencia</td>
+<td>Regresión Logística</td>
+<td>Predicción muy rápida</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="conclusi%C3%B3n">Conclusión</h2>
+<p>Los algoritmos de clasificación son fundamentales en el Machine Learning moderno y se aplican en prácticamente todas las industrias. La clave está en:</p>
+<ol>
+<li><strong>Entender el problema:</strong> ¿Binario o multiclase? ¿Qué errores son más costosos?</li>
+<li><strong>Conocer los datos:</strong> ¿Están balanceados? ¿Cuántas características? ¿Son lineales?</li>
+<li><strong>Elegir métricas apropiadas:</strong> No siempre la accuracy es la mejor métrica</li>
+<li><strong>Optimizar hiperparámetros:</strong> Grid Search para exploración exhaustiva, Random Search para eficiencia</li>
+<li><strong>Iterar y mejorar:</strong> Feature engineering puede ser más importante que el algoritmo mismo</li>
+</ol>
+<p>En 2025, estos algoritmos siguen siendo la base de sistemas que usamos diariamente, desde el filtro de spam en nuestro email hasta los sistemas de recomendación de Netflix y la detección de fraudes en transacciones bancarias.</p>
+<p>La elección del algoritmo depende de los datos, el problema y el rendimiento esperado.</p>
+
+</body>
+</html>
